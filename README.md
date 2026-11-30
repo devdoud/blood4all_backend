@@ -1,44 +1,46 @@
-# blood4all_backend
+<div align="center">
 
-C'est mon projet de fin de formation qui consiste a la mise en place
-d'une application mobile de recherche de sang dans les banques de sang plus proches pour les medecins.
+# 🩸 Blood4All — API (V1, 2023)
 
-# Description
+**API du prototype Blood4All : la recherche de sang dans les banques de sang les plus proches, pour les médecins.**
 
-L'application denomee BLOOD4ALL est une application mobile destinee aux medecins pour la recherche de sang dans les banques de sang les plus proches. Elle permettra, 
+![Next.js](https://img.shields.io/badge/Next.js_API-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
 
-D'une part aux medecins de pouvoir faire la recherche de sang a partir du groupe sanguin, facteur rhesus, du poids du patient, la quantite desiree en ml;Les medecins vont pouvoir consulter les resultats issues de la recherche, si celle si etant favorable, dans le cas echeant, ils vont pouvoir opter pour une alternative et relancer cette fois ci la recherche a nouveau; Une fois le sang retrouve, ils vont pouvoir la reservee tout en generant une codeQR; Ce QR code est partage avec les parents du patient. Ceci sera presente au niveau de la banque pour la recuperation.
+</div>
 
-D'autre part, les banques de sang vont pouvoir consulter le nombre de poches de sang disponible en stock par groupe sanguin et facteur rhesus. Et mettre a jour le stock une fois qu'une poche de sang est achetee.
+> ℹ️ C'était mon **projet de fin de formation**. Une **V2 complète** (NestJS + Flutter, sécurisée et testée) est disponible ici : **[blood4all_new_version](https://github.com/devdoud/blood4all_new_version)**.
 
-## Nouvelles fonctionalites
+## 🎯 Le concept
 
-1- Permettre aux utilisateurs de consulter la liste des banques de sang plus proche d'eux. la Banque de Sang presentera les informations suivantes : les horriares d'ouverture et de fermeture, les besoins en sang et les indications pour s'y rendre.
+Blood4All aide les médecins à trouver rapidement une poche de sang compatible :
 
-2- Mettre en place des rappel de don sang.
+- 🔎 **Recherche** selon le groupe sanguin, le facteur rhésus, le poids du patient et la quantité souhaitée (en ml), avec des alternatives si rien n'est disponible
+- 🗓️ **Réservation** de la poche avec génération d'un **QR code**, partagé avec la famille du patient et présenté à la banque de sang pour le retrait
+- 🏥 **Côté banque de sang** : consultation des stocks par groupe et rhésus, et mise à jour après chaque retrait
 
-3-Campagne de sensibilisation
+**Pistes d'évolution** identifiées à l'époque : carte des banques de sang proches (horaires, besoins, itinéraire), rappels de don, campagnes de sensibilisation, partage sur les réseaux sociaux.
 
-4-Les users peuvent partager leur experience sur les reseau sociaux.
+## 🧱 Stack technique
 
-5-Recherche de sang dans les banques de sang par les medecins.
+Next.js (routes API) · Prisma · PostgreSQL · JWT · bcrypt · Nodemailer · génération de QR codes · SMS (Vonage, MessageBird)
 
-6-Generation de qr code.
+## 🚀 Installation
 
-7-Possibilite du partage du code qr du docteur au parents  via les reseaux sociaux.
-
-# Installation
-
-## cloner le projet
-
-```
-git clone https://github.com/EtuDoud/blood4all_backend.git
-```
-## Installer les dependances
-```
+```bash
+git clone https://github.com/devdoud/blood4all_backend.git
+cd blood4all_backend
 npm install
+cp .env.example .env     # puis renseigne DATABASE_URL
+npx prisma migrate dev
+npm run dev
 ```
-# Doctor
+
+## 📖 Référence de l'API
+
+## 👨‍⚕️ Doctor
 
 ## Signup 
 ```
